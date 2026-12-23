@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gottle of Geer: a ventriloquism game for your real face</title>
+<meta name="description" content="Speak without moving your lips and the dummy speaks for you. Built on the Presage SmartSpectra SDK.">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fonts/limelight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="belief" role="meter" aria-label="Audience belief" aria-valuemin="0" aria-valuemax="100"><span>Do they believe it?</span><i></i></div>
+  <p id="act"></p>
+  <button id="pause" class="ghost" aria-label="Pause">Pause</button>
+</div>
+
+<section id="cue" hidden aria-live="polite">
+  <header>
+    <b id="who"></b><span id="rule"></span>
+    <div class="gauge" id="gv"><label>Voice</label><i><u></u></i></div>
+    <div class="gauge" id="gl"><label>Lips</label><i><u></u><s></s></i></div>
+  </header>
+  <p id="words"></p>
+</section>
+
+<div id="bubble" hidden><b></b><p></p></div>
+<div id="flash" aria-hidden="true"></div>
+<div id="card" hidden><small></small><h2></h2><p></p></div>
+<div id="note" role="status" hidden></div>
+
+<main id="screen"></main>
+
+<aside id="tech" hidden aria-label="Backstage: live signals">
+  <h3>Backstage <kbd>B</kbd></h3>
+  <canvas width="270" height="70"></canvas>
+  <dl></dl>
+</aside>
+<noscript>This show needs JavaScript.</noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

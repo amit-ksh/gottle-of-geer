@@ -1,0 +1,7 @@
+// Dev: sensing rate and latency with Chrome's own fake webcam, by scene load.
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ channel: 'chrome', headless: process.env.HEADED !== '1', args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${process.cwd()}/captures/${process.env.CLIP || "alt.mjpeg"}`] });
+const p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('pageerror', (e) => console.log('PAGE', e.message));
+await p.goto(`http://localhost:${process.env.PORT || 4747}/?test&backstage`); await p.waitForTimeout(1500); await p.click('[data-go=play]'); await p.click('[data-go=ok]');
+for (let i = 0; i < 14; i++) { await p.waitForTimeout(1500); console.log(JSON.stringify(await p.evaluate(() => ({ fps: geer.sense.fps, hz: +geer.sense.hz.toFixed(1), lat: geer.sense.latency | 0, m: +geer.sense.motion.toFixed(3), talk: geer.sense.talkFlag, frame: +(geer.stage.slow * 1000).toFixed(1), q: geer.stage.quality, hint: geer.sense.hint, cam: geer.sense.video.videoWidth, draw: geer.stage.r.info.render.calls })))); if (i === 8 && process.argv[2] === 'nodraw') await p.evaluate(() => { geer.stage.update = () => {}; }); }
+await p.screenshot({ path: 'captures/rate.png' }); await b.close();
